@@ -14,7 +14,12 @@ For example, in the schema below three case classes would be generated, 2 for "p
 In this way, in our scala application, we can somehwat "have our cake" and eat it too. It gives us a nice seperation of "parent-child" relationships (albeit due to a name convention) among case classes and still keeps the elastic data denormalized when converting back to json.  Thus, can easily update parts of a record (i.e Rate below) or create entire records with JsObject ++ concatenation. 
   
 ```scala
-case class Book(name: String, length: Long, isbn: String, rate: Rating)
+case class Book(
+  name: String,
+  length: Long,
+  isbn: String,
+  rate: Rating
+)
   
 object Book {
   implicit val BookWrites: Writes[Category] = (
@@ -34,7 +39,12 @@ object Author {
   )(unlift(Author.unapply))
 }
 
-case class Rating(amount: Long, lastModified: Long, reputation: String, stars: Long)
+case class Rating(
+  amount: Long, 
+  lastModified: Long, 
+  reputation: String, 
+  stars: Long
+)
 
 object Rating {
   implicit val RatingWrites: Writes[Rating] = (
