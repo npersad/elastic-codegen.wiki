@@ -6,6 +6,9 @@ we may find ourselves with cumbersome case classes that have manny fields.
 
 I created a simple json traverser that traverses
 an elastic schema with field names of the convention <br/> `<parent type>_<field name>` and collects them into a class by `<parent type>` name.  
+
+Essentially, we recursively collect fields `<field>` under a `<level_name>` into a sequence of Map[String, (String, String)] and create case classes from this collection.
+
 For example, in the schema below three case classes would be generated, 2 for "parent level" objects and 1 for 2nd level (child) objects.  
 
 In this way, in our scala application, we can somehwat "have our cake" and eat it too. It gives us a nice seperation of "parent-child" relationships (albeit due to a name convention) among case classes and still keeps the elastic data denormalized when converting back to json.  Thus, can easily update parts of a record (i.e Rate below) or create entire records with JsObject ++ concatenation. 
