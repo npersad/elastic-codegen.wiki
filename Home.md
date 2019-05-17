@@ -40,7 +40,8 @@ object Rating {
   implicit val RatingWrites: Writes[Rating] = (
     (JsPath \ "amount").write[Long] and
     (JsPath \ "lastModified").write[Long] and
-    (JsPath \ "reputation").write[String] 
+    (JsPath \ "reputation").write[String] and
+    (JsPath \ "stars").write[Long] and
   )(unlift(Rating.unapply))
 }
 
